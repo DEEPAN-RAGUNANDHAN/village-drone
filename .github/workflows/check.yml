@@ -1,0 +1,29 @@
+name: Check and publish
+on: { push: { branches: [main] }, pull_request: {} }
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - run: npm test
+      - name: Results and flight plans are up to date
+        run: npm run try && git diff --exit-code
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - name: The flight plans open in ArduPilot's own reader
+        run: pip install pymavlink && python tools/check_plans.py
+  publish:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions: { pages: write, id-token: write }
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web }
+      - id: d
+        uses: actions/deploy-pages@v4

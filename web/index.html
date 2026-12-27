@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Village Drone: one drone pair for a whole village</title>
+<meta name="description" content="Farmers book, pay and send two shared drones. One finds yellow crops, the other sprays only those. Try the simulator.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23145c38'/><path d='M16 25c0-8 2-12 9-14-1 7-4 10-9 10M16 21c0-5-2-8-8-9 0 6 3 8 8 9' fill='%23ffc928'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
+</head>
+<body>
+<main id="view"><canvas id="c" aria-label="3D view of the village. Drag to look around."></canvas><div id="names" aria-hidden="true"></div>
+  <p id="hud"><b id="clock">06:40</b><span id="windt"></span></p>
+  <div id="cams" role="group" aria-label="Camera"><button data-c="village" aria-pressed="true">Village</button><button data-c="megha" aria-pressed="false">Follow Megha</button><button data-c="aakash" aria-pressed="false">Follow Aakash</button></div>
+</main>
+<section id="app" aria-label="Booking app">
+  <header><h1>Village Drone</h1><nav><button data-t="book" aria-current="page">Book</button><button data-t="today">Today</button><button data-t="how">How it works</button></nav></header>
+  <div id="page" tabindex="-1"></div>
+</section>
+<p id="live" class="sr" role="status"></p>
+<noscript>This simulator needs JavaScript.</noscript>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "runs": 80,
+  "minutesPerField": 4.7,
+  "flightsPerField": 2,
+  "litresPerAcre": 0.68,
+  "litresPerAcreEverywhere": 10.12,
+  "lessSpray": 93.3,
+  "yellowFoundPercent": 91.5,
+  "markedYellowAndReallyYellowPercent": 100,
+  "spotsLeftForHandPercent": 7.9,
+  "timesOutsidePaidArea": 0
+}
